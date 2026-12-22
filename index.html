@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quortex Link case study</title>
-<meta name="claude:search" content="UX case study for Quortex Link, an enterprise video distribution SaaS. Covers information architecture, configuration workflows for SRT, Zixi and RTMP, monitoring dashboards and usage budgets. Scroll reveal, pinned flow and horizontal strip effects, with client logo row.">
+<title>Quortex Link design decisions</title>
+<meta name="claude:search" content="UX case study for Quortex Link, an enterprise video distribution SaaS: the design vision, four principles, six design decisions with their reasoning, and a before and after comparison. Scroll-driven page with a pinned figure that changes with each decision, and product screenshots.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: one reading column with wide figures, a pinned configuration flow and a horizontal foundations strip. */
+/* Layout idea: one reading column with wide figures, a pinned decisions section and a sticky foundations figure. */
 :root{
-  --paper:#F4F2EC; --ink:#17191C; --muted:#5C6168; --line:#D9D5CB; --accent:#0E6B66; --shot:#E4E0D5;
+  --paper:#F4F2EC; --ink:#17191C; --muted:#5C6168; --line:#D9D5CB; --accent:#0E6B66; --shot:#E4E0D5; --mark:#0E8F87;
   --font-display:"Newsreader", Georgia, serif; --font-body:"Public Sans", system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#121417; --ink:#ECEBE6; --muted:#9A9FA6; --line:#2A2E33; --accent:#5FD0C7; --shot:#1C2025;
+    --paper:#121417; --ink:#ECEBE6; --muted:#9A9FA6; --line:#2A2E33; --accent:#5FD0C7; --shot:#1C2025; --mark:#22B8AC;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#121417; --ink:#ECEBE6; --muted:#9A9FA6; --line:#2A2E33; --accent:#5FD0C7; --shot:#1C2025;
+  --paper:#121417; --ink:#ECEBE6; --muted:#9A9FA6; --line:#2A2E33; --accent:#5FD0C7; --shot:#1C2025; --mark:#22B8AC;
   color-scheme: dark;
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -53,6 +53,9 @@ section{padding:clamp(36px,5vw,64px) 0}
 
 .hero{padding-top:clamp(40px,8vw,90px)}
 .hero h1{margin:.6rem 0 1.2rem;max-width:16ch}
+.hero-body{max-width:62ch}
+.hero-clients{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.hero-clients .logos{margin-top:16px}
 .hero .lede{font-size:1.25rem;color:var(--muted);max-width:52ch}
 .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 32px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
 .meta div{min-width:0}
@@ -69,7 +72,6 @@ section{padding:clamp(36px,5vw,64px) 0}
 .shot-frame{width:100%;aspect-ratio:16/10;background:var(--shot);border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;color:var(--muted);font-size:13px;letter-spacing:.04em;text-align:center;padding:16px;overflow:hidden}
 .shot-frame img{width:100%;height:auto;display:block}
 .shot-frame:has(img){aspect-ratio:auto;padding:0;border:none;background:none}
-.flow-stage .stack .shot-frame img{max-height:76vh;width:auto;max-width:100%;margin:0 auto;object-fit:contain}
 figure{margin:0}
 figcaption{font-size:14px;color:var(--muted);margin-top:12px;max-width:60ch}
 
@@ -91,31 +93,6 @@ figcaption{font-size:14px;color:var(--muted);margin-top:12px;max-width:60ch}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 @media (max-width:700px){.pair{grid-template-columns:1fr}}
 
-.flow{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;position:relative}
-.flow-stage{height:88vh;display:flex;align-items:center}
-.flow-stage .stack{position:relative;width:100%}
-.flow-shot{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;margin:0}
-.flow-shot.active{opacity:1;transform:none}
-.flow-stage .stack .shot-frame{aspect-ratio:4/3}
-.flow-steps{padding:10vh 0}
-.flow-step{min-height:48vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .4s ease}
-.flow-step.active{opacity:1}
-@media (max-width:820px){
-  .flow{grid-template-columns:1fr;gap:24px}
-  .flow-stage{height:auto;position:static}
-  .flow-stage .stack{height:auto}
-  .flow-shot{position:relative;display:none}
-  .flow-shot.active{display:block}
-  .flow-steps{padding:0}
-  .flow-step{min-height:0;opacity:1;padding:24px 0}
-}
-
-.h-wrap{height:88vh;overflow:hidden;display:flex;align-items:center;background:var(--paper)}
-.h-inner{width:100%}
-.h-track{display:flex;gap:32px;padding-left:clamp(16px,4vw,40px);width:max-content;will-change:transform}
-.h-card{width:min(440px,80vw);flex:none;border:1px solid var(--line);border-radius:10px;padding:28px;background:var(--paper)}
-.h-card .num{font:600 12px/1 var(--font-body);color:var(--accent);letter-spacing:.1em;display:block;margin-bottom:14px}
-.h-card p{font-size:15px;color:var(--muted)}
 
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
 .metric b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.5rem;color:var(--accent)}
@@ -124,10 +101,11 @@ figcaption{font-size:14px;color:var(--muted);margin-top:12px;max-width:60ch}
 
 blockquote{font:400 clamp(1.6rem,3vw,2.2rem)/1.3 var(--font-display);margin:0;max-width:30ch;text-wrap:balance}
 
-.logos{display:flex;flex-wrap:wrap;align-items:center;gap:28px 48px;margin-top:24px}
-.logo{margin:0;display:flex;align-items:center;min-height:40px}
-.logo img{display:block;max-height:40px;max-width:180px;width:auto;height:auto}
-.logo-name{font-family:var(--font-display);font-size:1.3rem;color:var(--ink)}
+.logos{display:flex;flex-wrap:wrap;gap:36px 56px;margin-top:24px}
+.logo{margin:0}
+.logo-mark{display:flex;align-items:center;height:56px;color:var(--ink)}
+.logo-mark svg{display:block;fill:currentColor}
+.logo .logo-name{margin-top:12px;font-family:var(--font-body,inherit);font-size:.95rem;color:var(--muted)}
 
 
 /* Word-split headings: each word rises into place as it enters the viewport */
@@ -146,14 +124,84 @@ blockquote{font:400 clamp(1.6rem,3vw,2.2rem)/1.3 var(--font-display);margin:0;ma
 .tile:has(img){padding:0;border:none}
 
 /* Foundations: sticky artefact with scroll-lit copy */
-.fx-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
-.fx-sticky{position:sticky;top:12vh}
-.fx-text{padding-bottom:10vh}
+/* Full screens: .hl marks the area the text mentions, .zoom repeats it larger */
+.wrap.wide{max-width:1560px}
+.shot{position:relative;padding-bottom:7%}
+.screen{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px}
+.screen img{display:block;width:100%;height:auto;border:0!important;border-radius:0!important}
+.hl{position:absolute;border:2px solid var(--mark);border-radius:6px;box-shadow:0 0 0 200vmax rgba(12,16,22,.18)}
+.hl.line{box-shadow:none}
+.shot .zoom{position:absolute;bottom:0;width:var(--w);height:auto;border:2px solid var(--mark)!important;border-radius:8px;box-shadow:0 14px 40px rgba(12,16,22,.35)}
+.zoom.l{left:3%}
+.zoom.r{right:3%}
+.shot.duo{padding-bottom:0}
+.duo .screen{width:76%;box-shadow:0 10px 30px rgba(12,16,22,.18)}
+.duo .screen+.screen{margin:-19% 0 0 24%}
+@media (max-width:820px){.shot .zoom{position:relative;display:block;width:94%;margin:-9% auto 0;left:0;right:0}.shot{padding-bottom:0}}
+
+.fx-stage{display:none}
 .fx-lead{font-size:1.25rem;line-height:1.5;color:var(--ink);max-width:40ch;margin-top:20px}
-.fx-step{min-height:36vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);padding:24px 0}
+.fx-step{border-top:1px solid var(--line);padding:28px 0}
 .fx-step h3{font-family:var(--font-display);font-size:1.6rem;font-weight:400;margin-bottom:10px}
 .fx-step p{font-size:1.1rem;color:var(--ink);max-width:40ch;margin:0}
-@media (max-width:820px){.fx-grid{grid-template-columns:1fr}.fx-sticky{position:static}}
+.fx-step figure{margin-bottom:24px}
+@media (min-width:821px){
+  .pinned .fx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:clamp(28px,4vw,56px)}
+  .pinned .fx-stage{display:block}
+  .pinned .fx-hold{position:sticky;top:0;height:100vh}
+  .pinned .fx-hold figure{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .45s ease}
+  .pinned .fx-hold figure.on{opacity:1}
+  .pinned .fx-text{padding:16vh 0 24vh}
+  .pinned .fx-step{min-height:30vh;padding:28px 0;transition:border-color .45s ease}
+  .pinned .fx-step.on{border-top-color:var(--accent)}
+  .pinned .fx-step figure{display:none}
+}
+
+/* Decisions: figures sit inside each step; on wide screens a script moves copies into a pinned stage */
+.dec-intro{padding-top:clamp(36px,5vw,64px)}
+.dec-stage{display:none}
+.dec-step{padding:28px 0;border-top:1px solid var(--line)}
+.dec-step h3{font-size:clamp(1.5rem,2.4vw,1.9rem);margin:0 0 18px}
+.dec-step dl{margin:0;display:grid;gap:14px}
+.dec-step dt{font-weight:600;font-size:14px;color:var(--accent)}
+.dec-step dd{margin:2px 0 0;max-width:52ch}
+.dec-step figure{margin-bottom:24px}
+.dec figure img{border:1px solid var(--line);border-radius:6px;width:100%;height:auto}
+@media (min-width:821px){
+  .pinned .dec{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:clamp(28px,4vw,56px)}
+  .pinned .dec-stage{display:block}
+  .pinned .dec-hold{position:sticky;top:0;height:100vh}
+  .pinned .dec-hold figure{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .45s ease}
+  .pinned .dec-hold figure.on{opacity:1}
+  .pinned .shot{width:90%;max-width:110vh}
+  .pinned .dec-step{min-height:86vh;display:flex;flex-direction:column;justify-content:center;border:0;opacity:.3;transition:opacity .4s ease}
+  .pinned .dec-step.on{opacity:1}
+  .pinned .dec-step figure{display:none}
+}
+.wire{height:2px;background:var(--muted)}
+.fan{align-self:stretch;position:relative}
+.fan::before{content:"";position:absolute;left:0;top:50%;width:50%;height:2px;margin-top:-1px;background:var(--muted)}
+.fan::after{content:"";position:absolute;left:50%;right:0;top:25%;bottom:25%;border:2px solid var(--muted);border-right:0}
+.pairv{display:grid;gap:12px}
+.scope{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.scope li{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--muted)}
+.scope b{display:block;color:var(--ink);font-weight:600;font-size:16px}
+@media (max-width:700px){.scope{grid-template-columns:minmax(0,1fr)}}
+
+.ba{width:100%;border-collapse:collapse;margin-top:8px}
+.ba th,.ba td{text-align:left;vertical-align:top;padding:18px 24px 18px 0;border-top:1px solid var(--line)}
+.ba thead th{border:0;font-size:14px;color:var(--muted);font-weight:600;padding-bottom:12px}
+.ba tbody th{width:22%;font:400 1.25rem/1.25 var(--font-display)}
+.ba td{width:39%}
+.ba td:nth-child(2){color:var(--muted)}
+.ba td:nth-child(3){font-weight:500}
+@media (max-width:700px){
+  .ba,.ba tbody,.ba tr,.ba th,.ba td{display:block;width:auto!important}
+  .ba thead{display:none}
+  .ba tr{border-top:1px solid var(--line);padding:18px 0}
+  .ba tbody th,.ba td{border:0;padding:0 0 10px}
+  .ba td::before{content:attr(data-l);display:block;font-weight:600;font-size:14px;color:var(--accent)}
+}
 
 footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--muted)}
 </style>
@@ -162,26 +210,30 @@ footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(
 <div class="progress" aria-hidden="true"></div>
 
 <div class="wrap">
-  <header class="topbar">
-    <a href="https://www.pixelpushing.net">Henry Morizon</a>
-    <nav aria-label="Page sections">
-      <a href="#challenge">Challenge</a><a href="#foundations">Foundations</a><a href="#configuration">Configuration</a><a href="#monitoring">Monitoring</a><a href="#outcome">Outcome</a>
-    </nav>
-  </header>
 
   <section class="hero" style="padding-bottom:0">
     <p class="label" data-reveal>Case study · B2B SaaS</p>
-    <h1 data-reveal>Transforming an engineering-led application into an enterprise-ready SaaS</h1>
-    <p class="lede" data-reveal>Bringing coherence, usability and product thinking to a complex video distribution platform.</p>
+    <h1 data-reveal>Transforming an engineering-led application into a self-serve SaaS product</h1>
+    <p class="lede" data-reveal>Quortex Link lets broadcasters send live video to their partners through the cloud. This case study covers six design decisions that aimed to make it easy for new users and powerful for experts.</p>
+    <p class="hero-body" data-reveal>Over three years, Quortex Link moved from screens that mirrored the system to workflows that follow the operator: set up a source once, see where a problem is, and understand a change before it goes live.</p>
     <div class="meta" data-reveal>
       <div><span class="label">Role</span><b>Lead UX Designer</b></div>
       <div><span class="label">Duration</span><b>3 years</b></div>
       <div><span class="label">Product</span><b>Synamedia Quortex Link</b></div>
     </div>
+    <div class="hero-clients" data-reveal>
+    <span class="label">Customer context</span>
+    <div class="logos" aria-label="Client logos">
+      <figure class="logo"><span class="logo-mark"><svg viewBox="6.7 0 10.6 24" width="23" height="52" aria-hidden="true"><path d="M9.19 0a2.486 2.486 0 0 0-2.485 2.484v19.029A2.488 2.488 0 0 0 9.19 24h5.615a2.493 2.493 0 0 0 2.49-2.487V2.484A2.488 2.488 0 0 0 14.81 0zm0 .584h3.21c-.62.237-.707.508-.73 1.366-.105.01-.325-.087-.25.434 0 0 .043.346.18.286-.133.918.023.99-.93 1.031l-.047.067c-.95.093-1.25-.027-2.05 1.603 0 0-.207.505-.268.714-.197.415-.674 1.328-.819 1.919-.046.2-.14.264-.01.553.185.417-.124.527.95.496V9.3s-.286.247-.346.398c-.061.147-.226.89-.22 1.237.019.917.767 1.683.992 2.597l.492.07c.282.634 1.495 2.355 1.743 2.582.057.159.365.355.545.551.149.141 1.025 1.1 2.054 1.692-.007-.001.164.344.249.618-.342.275.32.777.52 1.609.012.107-.19.222.114.495-.022 1.256-.402 1.918.241 2.266H9.191a1.9 1.9 0 0 1-1.9-1.901V2.486a1.9 1.9 0 0 1 1.9-1.902zm3.804.002h1.815a1.9 1.9 0 0 1 1.897 1.898v9.193a1.653 1.653 0 0 0-.22-.397c0-.255-.272-.249-.346-.344-.07-.081.067-.128-.407-.235-.09-.05-.158-.747-.158-.747-.07-.447-.229-.754-.467-1.227-.12-.243-.177-1.001-.305-1.386.071-1.767-.493-2.28-.95-2.569-.174-.11-.262-.191-.433-.29l-.005-.082c-.133-.126-.402-.264-.623-.362-.068-.07-.037-.22.01-.276.15-.02.348-.356.513-.703.129.009.174-.118.214-.19.138-.222.288-.413.096-.542.435-.777.154-1.301-.08-1.321-.095-.195-.26-.316-.551-.42zm.551 6.338c.06.319.34 1.929.456 2.187.123.259.535 1.05.73 1.54a1.69 1.69 0 0 0-1.294 1.646 1.692 1.692 0 0 0 1.693 1.691 1.692 1.692 0 0 0 1.576-1.066v8.59a1.887 1.887 0 0 1-1.598 1.877h-.017c.833-.502.319-1.46.16-2.022-.012-.033.014-.074.026-.1.045-.08-.045-.257-.045-.257-.098-.09-.127-.561-.182-.772-.089-.358.157-.971.157-1.18 0-.206-.156-.491-.445-.858-.069-.078-.276-1.86-.462-2.313-.258-.623-.339-.526-.64-1.266-.24-.525-.055-1.295-.59-3.085.005.006.12-.113.12-.113s-.422-1.55-.561-1.975c-.14-.426-.385-.456-.385-.456s.002-.172.012-.216c.02-.07.516-1.367.558-1.407.001-.03.717-.514.731-.445Z"/></svg></span><figcaption class="logo-name">NBA</figcaption></figure>
+      <figure class="logo"><span class="logo-mark"><svg viewBox="48 47 545 386" width="71" height="50" aria-hidden="true"><path d="M456.3 242.4V237h136v5.4zm-408 0V237h136v5.4zm269.3 133.3h5.4v56h-5.4zm0-328h5.4v56h-5.4zm122.1 191.8H320.3l21.6-22.5-19-84.7c0-1 1-1 1 0l25.1 79.3zM411 223.3a93 93 0 0 0-74.6-75.7l2.8 7.2a87 87 0 0 1 65.6 66.7zm-90.7 135.1V239.5l21.6 20.8 85.3-18.1s1 1 0 1l-80 25.1zm15.2-27.9a92 92 0 0 0 75.5-74.7l-7.1 2.6a85 85 0 0 1-65.7 65zm-134.8-91h119.6l-21.6 21.6 18.8 84.7c0 1-.8 1-.8 0l-25.2-79.2zm28.8 15.3a93 93 0 0 0 74.6 75.7l-2.7-7.2a87 87 0 0 1-65.7-66.7zm90.8-135.1v119.8l-21.6-21.6-85.4 18s-1-.9 0-.9l80-25.2zm-15.3 28a92 92 0 0 0-75.5 74.7l7.2-2.7a85 85 0 0 1 65.6-64.9z"/></svg></span><figcaption class="logo-name">NATO</figcaption></figure>
+      <figure class="logo"><span class="logo-mark"><svg viewBox="35 154 492 92" width="139" height="26" aria-hidden="true"><g transform="matrix(1.89464 0 0 1.89464 -182.103 173.189)"><path d="m115-9.6h18.9c3.6 0 6.3.9 8.3 2.4 2.2 1.8 3.4 4.4 3.4 7.6 0 3.7-1.5 6-4.5 7.4v.2c4 1.3 6.3 4.9 6.3 9.2 0 4.1-1.6 7.3-4.2 9.3-2.2 1.6-5 2.3-8.8 2.3h-19.4zm17 15c2 0 3.5-1.1 3.5-3.4 0-2.2-1.5-3.3-3.6-3.3h-6.5v6.6h6.6zm.9 14.9c2.3 0 4-1.4 4-3.9 0-2.7-1.8-3.9-4-3.9h-7.4v7.9h7.4z"/><path d="m149.1-9.6h9.9v38.5h-9.9z"/><path d="m161 15.2c0-8.7 5.6-14.5 14.3-14.5s14.2 5.9 14.2 14.5c0 8.7-5.5 14.5-14.2 14.5s-14.3-5.8-14.3-14.5zm18.6 0c0-4.8-1.5-7.8-4.5-7.8s-4.4 3-4.4 7.8 1.4 7.9 4.4 7.9c3-.1 4.5-3.1 4.5-7.9z"/><path d="m190.6 15.2c0-8.7 5.6-14.5 14.3-14.5s14.1 5.8 14.1 14.5-5.5 14.5-14.2 14.5c-8.6 0-14.2-5.8-14.2-14.5zm18.6 0c0-4.8-1.5-7.8-4.5-7.8s-4.4 3-4.4 7.8 1.4 7.9 4.4 7.9c3-.1 4.5-3.1 4.5-7.9z"/><path d="m221 1.4h9.2v4.1h.2c1.8-3.2 4.3-4.9 8.3-4.9 3.5 0 6.1 1.7 7.4 4.7h.2c2.2-3.6 5.1-4.7 8.5-4.7 6.4 0 9.1 4.7 9.1 11v17.2h-9.6v-15.5c0-2.8-.9-4.6-3.3-4.6s-3.6 2.2-3.6 5.2v14.9h-9.6v-15.5c0-2.8-.9-4.6-3.3-4.6s-3.6 2.2-3.6 5.2v14.9h-9.9z"/><path d="m276 25.2h-.1v3.6h-9.2v-38.4h9.6v13.8h.2c1.8-2.4 4.3-3.7 7.8-3.7 6.9 0 10.9 6.2 10.9 14.5 0 9.3-4.3 14.7-11.5 14.7-3 0-6.1-1.4-7.7-4.5zm9.3-10.3c0-4.4-1.6-7.3-4.5-7.3-3 0-4.8 2.9-4.8 7.3s1.9 7.3 4.8 7.3 4.5-2.8 4.5-7.3z"/><path d="m296.3 15.1c0-8.6 5.7-14.5 13.9-14.5 4.1 0 7.2 1.3 9.6 3.6 3.2 3.1 4.6 7.9 4.5 13.5h-18.4c.4 3.4 2 5.2 4.9 5.2 1.7 0 3.2-.8 3.8-2.6h9.3c-1.6 6.3-6.5 9.4-13.4 9.4-8.5-.1-14.2-5.9-14.2-14.6zm9.6-2.9h8.8c-.2-3.3-2-5-4.3-5-2.7-.1-4.2 1.8-4.5 5z"/><path d="m335.2 6.1h.2c2-3.8 4.6-5.3 7.9-5.3.8 0 1.3.1 1.6.3v8.4h-.2c-5.7-1-9 1.7-9 7.9v11.5h-9.7v-27.5h9.2z"/><path d="m345.9 28.9h9.3c.4 1.2 1.6 2.3 3.9 2.3 3.1 0 4.2-1.9 4.2-4.8v-2h-.2c-1.5 1.8-3.6 3.1-6.6 3.1-5.9 0-11.1-4.4-11.1-13 0-7.9 4.2-14 10.6-14 3.7 0 5.9 1.5 7.4 3.8h.2v-3h9.2v23.8c0 4.4-1.5 7.8-3.8 9.8-2.4 2.1-5.8 3-9.7 3-7.4.1-12.5-2.9-13.4-9zm17.8-14.8c0-3.4-1.6-6.2-4.4-6.2-2.7 0-4.4 2.4-4.4 6.2 0 3.7 1.7 6.3 4.4 6.3s4.4-2.7 4.4-6.3z"/></g></svg></span><figcaption class="logo-name">Bloomberg</figcaption></figure>
+      <figure class="logo"><span class="logo-mark"><svg viewBox="0 0 282 117" width="116" height="48" aria-hidden="true"><path d="M137.003 66.8007C139.877 69.6749 144.074 71.6367 149.914 71.6367C158.126 71.6367 162.095 67.4394 162.095 61.8737C162.095 55.1217 155.708 53.6161 150.689 52.4756C147.177 51.6544 144.622 51.0157 144.622 48.9627C144.622 47.1379 146.173 45.8604 149.093 45.8604C152.058 45.8604 155.343 46.9097 157.806 49.1909L161.41 44.4462C158.399 41.6633 154.385 40.2034 149.549 40.2034C142.386 40.2034 138.007 44.3094 138.007 49.3733C138.007 56.171 144.394 57.5396 149.366 58.6801C152.879 59.5013 155.525 60.2768 155.525 62.5579C155.525 64.2916 153.792 65.9795 150.233 65.9795C146.036 65.9795 142.706 64.1092 140.561 61.8737L137.003 66.8007ZM166.457 71.0891H172.935V60.1857H180.691C187.26 60.1857 190.91 55.7604 190.91 50.4683C190.91 45.1306 187.306 40.6596 180.691 40.6596H166.457V71.0891ZM184.295 50.4227C184.295 52.9774 182.379 54.6198 179.824 54.6198H172.935V46.2253H179.824C182.379 46.2253 184.295 47.9134 184.295 50.4227ZM193.466 55.8972C193.466 65.0672 200.172 71.6367 209.341 71.6367C218.558 71.6367 225.265 65.0672 225.265 55.8972C225.265 46.7273 218.558 40.1577 209.341 40.1577C200.172 40.1577 193.466 46.7273 193.466 55.8972ZM218.602 55.8972C218.602 61.5542 214.953 65.8884 209.341 65.8884C203.731 65.8884 200.126 61.5542 200.126 55.8972C200.126 50.1945 203.731 45.9061 209.341 45.9061C214.953 45.9061 218.602 50.1945 218.602 55.8972ZM247.01 71.0891H254.446L247.603 59.5013C250.887 58.7257 254.263 55.8515 254.263 50.4683C254.263 44.8111 250.384 40.6596 244.043 40.6596H229.811V71.0891H236.288V60.1857H241.034L247.01 71.0891ZM247.648 50.4227C247.648 52.9774 245.686 54.6198 243.086 54.6198H236.288V46.2253H243.086C245.686 46.2253 247.648 47.8677 247.648 50.4227ZM265.705 71.0891H272.23V46.3623H281.08V40.6596H256.809V46.3623H265.705V71.0891Z"/><path d="M52.7135 116.456C55.4244 116.66 58.035 116.761 60.7459 116.761C63.4568 116.66 66.0672 116.456 68.6778 115.947C69.983 115.743 71.2884 115.438 72.5936 115.132C73.8988 114.827 75.2042 114.42 76.4089 114.115L78.2162 113.504L78.6178 113.402L78.8186 113.3H78.9192L79.12 113.198L80.0235 112.893C80.626 112.689 81.2284 112.384 81.8309 112.181C82.4333 111.977 83.0358 111.671 83.638 111.366C84.8429 110.857 85.9475 110.246 87.0519 109.636C88.1562 109.025 89.2608 108.414 90.3652 107.701C94.5821 105.157 98.4979 102.001 101.912 98.4379C105.225 95.0787 108.036 91.3122 110.547 87.2404C112.856 83.3722 114.663 79.4022 116.069 75.1266C118.579 67.6954 119.583 59.7554 118.98 51.9171C118.679 48.6597 118.177 45.4022 117.474 42.2465C117.274 41.534 117.073 40.7195 116.872 40.0069C116.671 39.2943 116.47 38.5818 116.27 37.971L115.667 36.1386L115.567 35.9351L115.466 35.6296L115.265 35.2226L114.964 34.3063C114.764 33.6955 114.462 33.1867 114.262 32.5759C114.061 31.9651 113.86 31.4561 113.559 30.9471C113.057 29.929 111.952 27.6896 111.952 27.5878L104.522 31.9651C104.924 32.6777 105.526 33.7973 105.928 34.6118C106.129 35.0188 106.33 35.5279 106.53 35.9351C106.731 36.3422 106.932 36.8512 107.133 37.3602C107.233 37.5637 107.334 37.8692 107.434 38.0728L107.635 38.48L107.735 38.6836L108.338 40.5159C108.538 41.1267 108.739 41.7375 108.94 42.2465C109.141 42.8573 109.342 43.4681 109.442 44.0787C110.145 46.8273 110.647 49.5758 110.948 52.426C111.551 59.2464 110.848 66.1686 108.94 72.6835C107.836 76.45 106.229 80.0127 104.321 83.4739C102.213 87.1387 99.8033 90.4979 96.9919 93.6536C93.9797 96.911 90.566 99.7612 86.851 102.204C85.9475 102.815 84.9434 103.426 83.9393 103.935C82.9353 104.444 81.9312 105.055 80.9271 105.564L79.3208 106.276L77.7143 106.989L76.911 107.294H76.8105L76.6097 107.396L76.208 107.6L74.5012 108.21C55.2236 114.623 34.0381 109.737 19.4795 95.4859C4.51918 81.0308 -0.601457 59.0429 6.12566 39.2943C9.13779 30.2345 14.3588 22.1925 21.3871 15.7794C27.6122 10.0788 35.1427 5.80341 43.2754 3.2585C46.89 2.13875 50.605 1.42617 54.32 1.12078C55.2236 1.01899 56.1271 1.01899 56.9304 0.917189H59.541C60.3443 0.917189 61.2478 0.917189 62.0511 1.01899C62.8543 1.12078 63.6576 1.12078 64.4609 1.12078C69.983 1.62976 75.405 2.95311 80.626 4.98904C83.1361 6.007 85.5459 7.22856 87.9554 8.5519L88.1562 8.24652C85.847 6.82136 83.3369 5.59981 80.8268 4.58186C75.6058 2.44413 70.0835 1.01899 64.5612 0.306412C62.553 0.10282 60.4446 0.00102347 58.2358 0.00102347C53.0146 -0.100773 47.7936 0.6118 42.7734 2.03695C34.3394 4.37825 26.6081 8.55189 19.9815 14.2525C12.5516 20.7675 6.9289 29.0129 3.51513 38.3783C-4.11563 59.3481 0.904611 82.8631 16.3669 98.7434C24.098 106.785 33.9378 112.384 44.6811 115.031C47.2917 115.642 50.0026 116.151 52.7135 116.456Z"/><path d="M76.0053 66.4726C72.5917 70.4426 67.6718 72.5803 62.4508 72.4785C53.314 72.4785 45.7836 66.3708 45.7836 56.293C45.7836 47.7421 51.4062 39.9037 62.5511 39.9037C67.8726 39.8019 72.8928 42.7541 75.5034 47.4366C73.2944 48.6582 71.186 49.9816 69.0775 51.2031C67.7723 48.6582 65.1617 47.1314 62.3503 47.1314C57.6313 47.1314 53.7157 50.8978 53.7157 55.7839V55.8857C53.7157 60.4665 56.5269 65.251 62.3503 65.251C64.5593 65.3528 66.7683 64.6402 68.4751 63.2151V60.0594H61.1454V53.748H75.905L76.0053 66.4726Z"/><path d="M45.6841 40.6162H22.892V47.5382H30.5228V71.8675H38.0533V47.5382H45.6841V40.6162Z"/><path d="M88.366 40.6162H80.8355V71.8675H88.366V40.6162Z"/></svg></span><figcaption class="logo-name">TGI Sport</figcaption></figure>
+    </div>
+    </div>
   </section>
 
   <figure class="hero-img" data-reveal>
-    <div class="shot-frame" data-image-slot="hero" data-image="assets/hero-imac.png" data-alt="Quortex Link dashboard on an iMac display" data-alt="Quortex Link overview dashboard">Hero product screenshot<br>Replace with a strong Quortex Link product image</div>
+    <div class="shot-frame" data-image-slot="hero" data-image="assets/hero-imac.png" data-alt="Quortex Link dashboard on an iMac display">Hero product screenshot<br>Replace with a strong Quortex Link product image</div>
   </figure>
 
 
@@ -198,155 +250,63 @@ footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(
           <div><span class="label">Collaboration</span><b>Product and engineering teams</b></div>
           <div><span class="label">Domain</span><b>Cloud video distribution SaaS</b></div>
         </div>
+        <figure style="margin-top:40px" data-reveal><img src="assets/early-config.png" alt="Early stream configuration screen, with connection type, address filter, latency and encryption in one form" style="border:1px solid var(--line);border-radius:6px"><figcaption>An early configuration screen. It followed the technology more closely than the operator’s task.</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section id="challenge">
-    <div class="split">
-      <div class="sticky"><span class="label">02 · Starting point</span><h2 data-split style="margin-top:12px">A working application without a coherent experience</h2><p style="margin-top:16px" data-reveal>The product had grown feature by feature. Users faced inconsistent patterns, fragmented navigation and workflows that reflected implementation logic more than operational needs.</p></div>
-      <div>
-        
-        
-        <figure style="margin-top:32px" data-reveal>
-          <div class="shot-frame" data-image-slot="original-ui" data-image="assets/streams-edit.png" data-alt="Quortex Link stream configuration screen">Original interface<br>Add an early product screenshot here</div>
-        </figure>
-        <div class="cards">
-          <div class="card" data-reveal><span class="num">01</span><h3>Inconsistent UI</h3><p>Different patterns and interaction behaviours across product areas.</p></div>
-          <div class="card" data-reveal><span class="num">02</span><h3>Fragmented information</h3><p>Relationships between inputs, outputs, pools and distribution links were hard to understand.</p></div>
-          <div class="card" data-reveal><span class="num">03</span><h3>Engineering-led workflows</h3><p>Technical configuration without enough context, guidance or user-centred sequencing.</p></div>
-          <div class="card" data-reveal><span class="num">04</span><h3>Limited feedback</h3><p>Validation, errors and system states were not always clear or actionable.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
 </div>
 
 <!-- Foundations: sticky artefact on the left, words light up as the reader scrolls on the right -->
 <section id="foundations" class="fx">
-  <div class="wrap fx-grid">
-    <div class="fx-sticky">
-      <figure>
-        <div class="shot-frame" data-image-slot="ia" data-image="assets/ia-linked-outputs.png" data-alt="Input detail with linked outputs">Information architecture / design system<br>Add a product map, workflow or design-system overview</div>
-      </figure>
-    </div>
+  <div class="wrap wide fx-grid">
+    <div class="fx-stage" aria-hidden="true"><div class="fx-hold"></div></div>
     <div class="fx-text">
-      <span class="label">03 · UX foundations</span>
-      <h2 data-split>Create structure before adding more features</h2>
-      <p class="fx-lead" data-scrub-words>I clarified the product model and established reusable interaction patterns, so complex capabilities could feel like parts of one platform.</p>
-      <div class="fx-step"><h3>Information architecture</h3><p data-scrub-words>Make the relationships between resources understandable and navigation more predictable.</p></div>
-      <div class="fx-step"><h3>Consistent patterns</h3><p data-scrub-words>Establish shared conventions for tables, forms, states, feedback and actions.</p></div>
-      <div class="fx-step"><h3>Engineering partnership</h3><p data-scrub-words>Define technical behaviours, edge cases and UX solutions directly with developers.</p></div>
-      <div class="fx-step"><h3>Product coherence</h3><p data-scrub-words>Connect independently developed capabilities through a more consistent experience.</p></div>
+      <span class="label">02 · Design principles</span>
+      <h2 data-split>Four principles for work that happens live</h2>
+      <p class="fx-lead" data-scrub-words>Broadcasts run around the clock, and a mistake can take a channel off air. These principles shaped how the interface protects, informs and connects the people running them.</p>
+      <div class="fx-step"><figure><div class="shot"><div class="screen"><img src="assets/full-safety.png" width="2200" height="1375" alt="Input page open on the stream switch tab, with the choice between main and failover streams highlighted"><span class="hl" style="left:22.50%;top:38.50%;width:25.75%;height:26.00%"></span></div><img class="zoom r" style="--w:46%" src="assets/zoom-safety.png" alt=""></div><figcaption>The current stream and its backup are always shown together.</figcaption></figure><h3>Operational safety</h3><p data-scrub-words>Prevent accidental shutdowns, check settings early, and show what a change will affect before it applies.</p></div>
+      <div class="fx-step"><figure><div class="shot"><div class="screen"><img src="assets/full-panel.png" width="2200" height="1430" alt="Input overview with a side panel open on the right, listing video and audio tracks"><span class="hl" style="left:47.50%;top:5.58%;width:51.88%;height:77.12%"></span></div></div><figcaption>Track details open in a panel, over the overview.</figcaption></figure><h3>Progressive disclosure</h3><p data-scrub-words>Keep the surface clear for monitoring, with detailed metrics one click away for diagnosis.</p></div>
+      <div class="fx-step"><figure><div class="shot"><div class="screen"><img src="assets/full-context.png" width="2200" height="1430" alt="Output overview with charts, and the time range menu highlighted"><span class="hl" style="left:62.50%;top:43.75%;width:32.81%;height:36.06%"></span></div><img class="zoom l" style="--w:54%" src="assets/zoom-context.png" alt=""></div><figcaption>One time range menu sits above the charts.</figcaption></figure><h3>Context that persists</h3><p data-scrub-words>Keep time ranges, filters and dashboard states in the link, so a team can look at the same thing.</p></div>
+      <div class="fx-step"><figure><div class="shot duo"><div class="screen"><img src="assets/full-outputs.png" width="2200" height="1375" alt="Outputs page with its status cards, search and filters highlighted"><span class="hl" style="left:22.62%;top:19.60%;width:72.56%;height:22.60%"></span></div><div class="screen"><img src="assets/full-sched.png" width="2200" height="1375" alt="Scheduler page with the same status cards, search and filters highlighted"><span class="hl" style="left:22.62%;top:19.60%;width:72.56%;height:19.60%"></span></div></div><figcaption>Outputs and Scheduler share the same cards, search and filters.</figcaption></figure><h3>One system</h3><p data-scrub-words>Share menus, filters and card patterns across Link and Play, so moving between products feels familiar.</p></div>
     </div>
   </div>
 </section>
 
-<!-- Pinned flow: the screenshot changes as the reader scrolls through the four configuration topics -->
-<section id="configuration" style="padding-top:0;padding-bottom:0">
-  <div class="wrap">
-    <div style="padding-top:clamp(36px,5vw,64px)">
-      <span class="label">04 · Configuration workflows</span>
-      <h2 style="margin-top:12px" data-reveal>Make complex configuration safer and easier</h2>
-      <p data-reveal>From SRT and Zixi to RTMP, I designed workflows that expose the right technical detail at the right moment, with contextual help, sensible defaults and clearer validation.</p>
+<!-- Decisions: the pinned figure follows the decision in view -->
+<section id="decisions" style="padding-top:0;padding-bottom:0">
+  <div class="wrap wide">
+    <div class="dec-intro">
+      <span class="label">03 · Design decisions</span>
+      <h2 style="margin-top:12px" data-split>Six decisions, and the reasoning behind them</h2>
+      <p data-reveal>Each one started from a moment where the interface made an operator search, guess or take a risk.</p>
     </div>
-    <div class="flow">
-      <div class="flow-stage">
-        <div class="stack">
-          <figure class="flow-shot active">
-            <div class="shot-frame" data-image-slot="config-protocols" data-image="assets/config-input-options.png" data-alt="Input stream options: single or dual stream input">Configuration screen · Protocols<br>Replace with an SRT, Zixi or RTMP configuration screen</div>
-          </figure>
-          <figure class="flow-shot">
-            <div class="shot-frame" data-image-slot="config-security">Configuration screen · Security<br>Replace with an encryption or passphrase screen</div>
-          </figure>
-          <figure class="flow-shot">
-            <div class="shot-frame" data-image-slot="config-control" data-image="assets/config-transcoding.png" data-alt="Transcoding presets list">Configuration screen · Control<br>Replace with a latency or transcoding screen</div>
-          </figure>
-          <figure class="flow-shot">
-            <div class="shot-frame" data-image-slot="config-errors">Configuration screen · Error prevention<br>Replace with a validation or failure state</div>
-          </figure>
-        </div>
-      </div>
-      <div class="flow-steps">
-        <div class="flow-step active">
-          <span class="label">Protocols</span>
-          <h3>SRT · Zixi · RTMP</h3>
-          <p>Configuration and protocol-specific options.</p>
-        </div>
-        <div class="flow-step">
-          <span class="label">Security</span>
-          <h3>Secure delivery</h3>
-          <p>Encryption, passphrases, stream IDs and secure delivery settings.</p>
-        </div>
-        <div class="flow-step">
-          <span class="label">Control</span>
-          <h3>Latency and limits</h3>
-          <p>Latency, transcoding, audio/video constraints and consumer limits.</p>
-        </div>
-        <div class="flow-step">
-          <span class="label">Error prevention</span>
-          <h3>Clear failure states</h3>
-          <p>Validation, limits, contextual guidance and clearer failure states.</p>
-        </div>
+    <div class="dec">
+      <div class="dec-stage" aria-hidden="true"><div class="dec-hold"></div></div>
+      <div class="dec-steps">
+<article class="dec-step"><figure><div class="shot"><div class="screen"><img src="assets/full-setup.png" width="2200" height="1287" alt="Input creation, step two of three, with the dual stream option highlighted"><span class="hl" style="left:50.00%;top:20.30%;width:26.88%;height:18.70%"></span></div><img class="zoom r" style="--w:52%" src="assets/zoom-setup.png" alt=""></div><figcaption>Each step explains the choice being made.</figcaption></figure><h3>Set up an input one step at a time</h3><dl><div><dt>Problem</dt><dd>Redundancy, region, latency and encryption settings all appeared at once.</dd></div><div><dt>Decision</dt><dd>Split setup into stages: general information, redundancy and region, then protocol and security.</dd></div><div><dt>Why</dt><dd>Smaller groups help first-time customers, while keyboard navigation keeps experienced users fast.</dd></div><div><dt>Result</dt><dd>People can go back a step, and tag fields no longer push the form around as they fill.</dd></div></dl></article>
+<article class="dec-step"><figure><div class="shot"><div class="screen"><img src="assets/full-event.png" width="2200" height="1458" alt="Event form with the start and end time highlighted, above the inputs and outputs it applies to"><span class="hl" style="left:24.75%;top:35.66%;width:50.50%;height:14.72%"></span></div><img class="zoom l" style="--w:78%" src="assets/zoom-event.png" alt=""></div><figcaption>One start and end time for every input and output in the event.</figcaption></figure><h3>Set up a live event once</h3><dl><div><dt>Problem</dt><dd>A live event needs several inputs and outputs to start and stop together. Switching each one by hand leaves room for mistakes.</dd></div><div><dt>Decision</dt><dd>Group everything an event needs in one form, with a single start and end time.</dd></div><div><dt>Why</dt><dd>People need to know what automation will do before they trust it. The form says what the scheduler will enable and link at the start, then disable and unlink at the end.</dd></div><div><dt>Result</dt><dd>One setup covers the whole event. The schedule then shows what has started, what is next and what has a warning.</dd></div></dl></article>
+<article class="dec-step"><figure><div class="shot"><div class="screen"><img src="assets/full-dash.png" width="2200" height="1375" alt="Dashboard with a world map, status cards highlighted, and a chart of issues over time"><span class="hl" style="left:18.50%;top:43.40%;width:79.00%;height:12.40%"></span><span class="hl line" style="left:0.5%;top:17%;width:15%;height:3.6%"></span></div><img class="zoom r" style="--w:66%" src="assets/zoom-dash.png" alt=""></div><figcaption>Status cards summarise inputs and outputs. The red dot on Inputs flags a problem from any page.</figcaption></figure><h3>Let problems surface themselves</h3><dl><div><dt>Problem</dt><dd>During a major event, finding one failing output meant scrolling through paginated tables.</dd></div><div><dt>Decision</dt><dd>Summarise inputs, outputs and events in status cards. Hover lists the affected items, and a click filters by that status.</dd></div><div><dt>Why</dt><dd>Operators need to act on a status, not only read it.</dd></div><div><dt>Result</dt><dd>A warning badge in the navigation keeps failures visible from any page.</dd></div></dl></article>
+<article class="dec-step"><figure><div class="shot"><div class="screen"><img src="assets/full-impact.png" width="2200" height="1424" alt="Impact review dialog listing affected outputs, with the expected interruption highlighted"><span class="hl" style="left:51.56%;top:17.18%;width:26.56%;height:27.80%"></span></div><img class="zoom l" style="--w:52%" src="assets/zoom-impact.png" alt=""></div><figcaption>Before confirming, people see which outputs a change will interrupt.</figcaption></figure><h3>Show the impact before the change</h3><dl><div><dt>Problem</dt><dd>One edit to a shared transcoding preset can affect many live outputs.</dd></div><div><dt>Decision</dt><dd>List every running output that uses the preset before the change applies, and flag incompatible settings before the form is submitted.</dd></div><div><dt>Why</dt><dd>Deliberate friction is safer than blocking edits. People can still make the change, knowing its reach.</dd></div><div><dt>Result</dt><dd>Delete actions moved out of the main configuration screens, away from everyday settings.</dd></div></dl></article>
+<article class="dec-step"><figure><div class="shot"><div class="screen"><img src="assets/full-grid.png" width="2200" height="1430" alt="Inputs page in grid view, with two inputs highlighted: one with a live thumbnail and one with no video"><span class="hl" style="left:47.19%;top:36.35%;width:43.31%;height:31.54%"></span></div><img class="zoom l" style="--w:62%" src="assets/zoom-grid.png" alt=""></div><figcaption>A thumbnail and status for every input, including one with no video.</figcaption></figure><h3>Check a feed without leaving the page</h3><dl><div><dt>Problem</dt><dd>Confirming picture and sound meant copying the stream address into an external player.</dd></div><div><dt>Decision</dt><dd>Bring thumbnails, audio meters and video previews into the product, with track details in a side panel.</dd></div><div><dt>Why</dt><dd>A side panel keeps the scroll position and filters, so feeds can be checked one after another.</dd></div><div><dt>Result</dt><dd>Picture, sound and track details can all be checked in one place.</dd></div></dl></article>
+<article class="dec-step"><figure><div class="shot"><div class="screen"><img src="assets/full-charts.png" width="2200" height="1430" alt="Input overview with stream thumbnails and charts, and the time range menu highlighted"><span class="hl" style="left:63.75%;top:54.23%;width:26.75%;height:30.38%"></span></div><img class="zoom l" style="--w:48%" src="assets/zoom-charts.png" alt=""></div><figcaption>Charts share one time range control.</figcaption></figure><h3>Share the exact view of an incident</h3><dl><div><dt>Problem</dt><dd>An engineer could share a link to a problem, and a colleague would open the default view without it.</dd></div><div><dt>Decision</dt><dd>Keep the time range and filters in the URL, and use the same time menu across charts and logs.</dd></div><div><dt>Why</dt><dd>Live troubleshooting is shared work, so the link has to carry the context.</dd></div><div><dt>Result</dt><dd>Everyone who opens the link starts from the same time range and filters.</dd></div></dl></article>
       </div>
     </div>
   </div>
 </section>
 
 <div class="wrap">
-  <section id="monitoring">
-    <div class="split">
-      <div class="sticky"><span class="label">05 · Monitoring and operations</span></div>
-      <div>
-        <h2 data-split>Turn operational data into useful decisions</h2>
-        <p data-reveal>Monitoring views brought stream health, failover behaviour and network performance into a more legible operational picture.</p>
-        <figure data-reveal>
-          <div class="pair"><div class="shot-frame" data-image-slot="monitoring" data-image="assets/monitoring-stream-health.png" data-alt="Input stream health charts: bitrate, packet loss, errors and round trip time">Stream health<br>Add a stream health view</div><div class="shot-frame" data-image-slot="monitoring-dashboard" data-image="assets/monitoring-dashboard.png" data-alt="Monitoring dashboard with input and output status and issues over time">Monitoring dashboard<br>Add a dashboard view</div></div>
-        </figure>
-        <div class="metrics" data-reveal>
-          <div class="metric"><b>Stream health</b><p>Main / failover status and interruptions</p></div>
-          <div class="metric"><b>Network</b><p>RTT · packet loss · recovery</p></div>
-          <div class="metric"><b>History</b><p>Logs · filters · historical visibility</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="scale">
-    <div class="split">
-      <div class="sticky"><span class="label">06 · Enterprise maturity</span></div>
-      <div>
-        <h2 data-split>Design for scale, reliability and cost awareness</h2>
-        <p data-reveal>As the platform matured, the experience also needed to support larger resource sets, faster operations and a clearer view of usage.</p>
-        <div class="pair" style="margin-top:32px">
-          <figure data-reveal>
-            <div class="shot-frame" data-image-slot="budget" data-image="assets/scale-bitrate.png" data-alt="Total input and output bitrate charts">Usage / budget visualisation<br>Add usage, budget, daily consumption or runway visualisation</div>
-          </figure>
-          <div data-reveal>
-            <div class="card" style="margin-bottom:16px"><span class="num">Operational efficiency</span><p>Persistent filters, bulk actions, export and log retention.</p></div>
-            <div class="card" style="margin-bottom:16px"><span class="num">Reliability</span><p>Clear status, failover and interruption visibility.</p></div>
-            <div class="card"><span class="num">Cost transparency</span><p>Prepaid budget, daily consumption, overages and runway.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-<section id="outcome">
-    <div class="split">
-      <div class="sticky"><span class="label">07 · Outcome</span></div>
-      <div>
-        <h2 data-split>From a technical platform to a more coherent enterprise product.</h2>
-        <p data-reveal>A clearer product structure, more consistent workflows and richer operational visibility, built through close collaboration with engineering over three years.</p>
-        <p class="label" style="margin-top:40px" data-reveal>Customer context · add only approved references</p>
-        <div class="logos" aria-label="Client logos">
-          <figure class="logo" data-logo="assets/logos/nba.svg" data-name="NBA"><span class="logo-name">NBA</span></figure>
-          <figure class="logo" data-logo="assets/logos/nato.svg" data-name="NATO"><span class="logo-name">NATO</span></figure>
-          <figure class="logo" data-logo="assets/logos/bloomberg.svg" data-name="Bloomberg"><span class="logo-name">Bloomberg</span></figure>
-          <figure class="logo"><span class="logo-name">Fortune 500 organisations</span></figure>
-        </div>
-      </div>
-    </div>
+  <section id="change">
+    <span class="label">04 · Before and after</span>
+    <h2 style="margin-top:12px" data-split>What changed for the operator</h2>
+    <table class="ba"><thead><tr><th scope="col">Area</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Inputs</th><td data-l="Before">Tied to a distribution pool and duplicated for a second product</td><td data-l="After">Configured once in a shared space</td></tr><tr><th scope="row">Finding incidents</th><td data-l="Before">Scanning tables page by page</td><td data-l="After">Status cards, one-click filters and navigation badges</td></tr><tr><th scope="row">Checking a stream</th><td data-l="Before">Copying its address into an external player</td><td data-l="After">Thumbnails, audio meters and previews in the product</td></tr><tr><th scope="row">Latency</th><td data-l="Before">Guessing where the delay came from</td><td data-l="After">One estimate, broken down by stage</td></tr><tr><th scope="row">Changing settings</th><td data-l="Before">Preset edits applied without showing what they affected</td><td data-l="After">Affected outputs listed first, with delete actions protected</td></tr><tr><th scope="row">Working together</th><td data-l="Before">Shared links reset to the default view</td><td data-l="After">Shared links keep the time range and filters</td></tr><tr><th scope="row">Consistency</th><td data-l="Before">Custom buttons and styles in each app</td><td data-l="After">One design system with shared menus and fields</td></tr></tbody></table>
+    <h3 style="margin-top:56px">Also part of the work</h3>
+    <ul class="scope" data-reveal style="margin-top:20px">
+      <li><b>Protocols</b>SRT, Zixi and RTMP, with protocol-specific options.</li>
+      <li><b>Secure delivery</b>Encryption, passphrases, stream IDs and secure delivery settings.</li>
+      <li><b>Operational efficiency</b>Persistent filters, bulk actions, export and log retention.</li>
+      <li><b>Cost transparency</b>Prepaid budget, daily consumption, overages and runway.</li>
+    </ul>
   </section>
 </div>
 
@@ -363,16 +323,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(
     const image = document.createElement('img');
     image.src = slot.dataset.image;
     image.alt = slot.dataset.alt || 'Quortex Link product screenshot';
-    image.loading = 'lazy';
     slot.replaceChildren(image);
-  });
-
-  // Client logos: each loads assets/logos/<name>.svg. If the file is missing, the name stays as text.
-  document.querySelectorAll('.logo[data-logo]').forEach(fig => {
-    const image = new Image();
-    image.alt = fig.dataset.name + ' logo';
-    image.onload = () => fig.replaceChildren(image);
-    image.src = fig.dataset.logo;
   });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -393,42 +344,25 @@ footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(
       scrollTrigger: {trigger: el.closest('figure') || el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true}});
   });
 
-  // Pinned configuration flow: the screenshot follows the topic in view
-  const steps = gsap.utils.toArray('.flow-step');
-  const shots = gsap.utils.toArray('.flow-shot');
-  const flow = document.querySelector('.flow');
-  if (flow && steps.length) {
-    ScrollTrigger.create({
-      trigger: flow,
-      start: 'top top',
-      end: 'bottom bottom',
-      pin: '.flow-stage',
-      pinSpacing: false,
-      onUpdate: self => {
-        const idx = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
-        steps.forEach((s, i) => s.classList.toggle('active', i === idx));
-        shots.forEach((s, i) => s.classList.toggle('active', i === idx));
-      }
-    });
-  }
-
-  // Horizontal foundations strip
-  const wrap = document.querySelector('.h-wrap');
-  const track = document.querySelector('.h-track');
-  if (wrap && track) {
-    gsap.to(track, {
-      x: () => -(track.scrollWidth - document.documentElement.clientWidth),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: wrap,
-        pin: true,
-        scrub: 0.6,
-        start: 'top top',
-        end: () => '+=' + track.scrollWidth,
-        invalidateOnRefresh: true
-      }
-    });
-  }
+  // Pinned figures: copy each step's figure into the stage and show the one in view.
+  // Measured on every scroll, so images that load late cannot put the figure out of step.
+  document.documentElement.classList.add('pinned');
+  const pinFigures = (holdSel, stepSel) => {
+    const hold = document.querySelector(holdSel);
+    const steps = [...document.querySelectorAll(stepSel)];
+    const figs = steps.map(step => hold.appendChild(step.querySelector('figure').cloneNode(true)));
+    const sync = () => {
+      const mid = innerHeight * .55;
+      let n = 0;
+      steps.forEach((step, i) => { if (step.getBoundingClientRect().top <= mid) n = i; });
+      [steps, figs].forEach(list => list.forEach((el, i) => el.classList.toggle('on', i === n)));
+    };
+    addEventListener('scroll', sync, {passive: true});
+    addEventListener('resize', sync);
+    sync();
+  };
+  pinFigures('.fx-hold', '.fx-step');
+  pinFigures('.dec-hold', '.dec-step');
 
   // Word-split headings
   document.querySelectorAll('[data-split]').forEach(el => {
